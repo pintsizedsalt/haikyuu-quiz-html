@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Result</title>
+    <link rel="stylesheet" href="result.css">
+    <link rel="stylesheet" href="audio.css">
+    <link rel="icon" type="image/png" href="haikyuu-tab.png">
+</head>
+<body>
+
+    <audio id="haikyuu-bgm" loop>
+        <source src="flyhigh.mp3" type="audio/mpeg">
+    </audio>
+    <div id="music-toggle" class="music-btn">🎵 Play Music</div>
+
+    <div class="result">
+        <h1>🏐 Quiz Finished!</h1>
+        <h2 id="score-display">Your Score: 0 / 5</h2>
+
+        <div class="actions">
+
+            <a href="quiz.html" class="cube-link">
+                <div class="scene">
+                    <div class="cube retry">
+                        <span class="side top">
+                            <img src="refresh.svg" class="cube-icon">
+                            <span>Again?</span>
+                        </span>
+                        <span class="side front">
+                            <img src="refresh.svg" class="cube-icon">
+                            <span>Retry</span>
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="index.html" class="cube-link">
+                <div class="scene">
+                    <div class="cube home">
+                        <span class="side top">
+                            <img src="home.svg" class="cube-icon">
+                            <span>Go Back</span>
+                        </span>
+                        <span class="side front">
+                            <img src="home.svg" class="cube-icon">
+                            <span>Home</span>
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+
+    <video autoplay muted loop class="bg-video">
+        <source src="haikyuu.mp4" type="video/mp4">
+    </video>
+
+    <script>
+        // Music toggle
+        const bgm = document.getElementById('haikyuu-bgm');
+        const toggleBtn = document.getElementById('music-toggle');
+        let isPlaying = false;
+
+        toggleBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgm.pause();
+                toggleBtn.textContent = '🎵 Play Music';
+                isPlaying = false;
+            } else {
+                bgm.play();
+                toggleBtn.textContent = '⏸ Pause Music';
+                isPlaying = true;
+            }
+        });
+
+        // Show score from sessionStorage (set by quiz.html)
+        const score = parseInt(sessionStorage.getItem('quiz_score') || '0');
+        document.getElementById('score-display').textContent = 'Your Score: ' + score + ' / 5';
+    </script>
+
+</body>
+</html>
